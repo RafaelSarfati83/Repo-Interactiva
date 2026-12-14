@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crear cuenta — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+<style>
+  .aviso-privacidad details { background: var(--verde-100); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.82rem; }
+  .aviso-privacidad summary { cursor: pointer; font-weight: 600; color: var(--verde-900); }
+  .aviso-privacidad p { margin: 8px 0 0; }
+  .campo .casilla { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.85rem; }
+  .campo .casilla input { width: auto; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor" style="max-width:520px;">
+    <h2 class="centrado" style="color:var(--verde-900)">Crear cuenta</h2>
+    <div class="tarjeta-formulario">
+      <div id="mensaje"></div>
+      <form id="form-registro">
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required minlength="3" />
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" required />
+        </div>
+        <div class="campo">
+          <label for="institucion">Institución educativa (opcional)</label>
+          <input type="text" id="institucion" placeholder="Ej. I.E. Diosa Chía" />
+        </div>
+        <div class="campo">
+          <label for="grado">Grado (si es estudiante)</label>
+          <select id="grado">
+            <option value="">No aplica</option>
+            <option value="6">6.º</option>
+            <option value="7">7.º</option>
+            <option value="8">8.º</option>
+            <option value="9">9.º</option>
+            <option value="10">10.º</option>
+            <option value="11">11.º</option>
+          </select>
+          <small>Ayuda a medir el uso de la plataforma por grado. Las cuentas de docente y de administrador las asigna el administrador.</small>
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" required minlength="8" />
+          <small>Mínimo 8 caracteres.</small>
+        </div>
+        <div class="campo aviso-privacidad">
+          <details>
+            <summary>Aviso de privacidad (léalo antes de crear la cuenta)</summary>
+            <p><strong>Responsable del tratamiento:</strong> Rafael Humberto Sarfati, autor de Repo Interactiva, proyecto de grado de Ingeniería de Sistemas de la Universidad Nacional Abierta y a Distancia (UNAD).</p>
+            <p><strong>Datos que se recogen:</strong> nombre, correo electrónico, institución educativa, grado y la actividad en la plataforma (consultas, descargas, comentarios y valoraciones).</p>
+            <p><strong>Para qué se usan:</strong> crear y administrar la cuenta, permitir la publicación y la curaduría de recursos y elaborar estadísticas agregadas de uso por grado. No se venden ni se comparten con terceros, y los resultados se presentan sin identificar a las personas.</p>
+            <p><strong>Derechos del titular:</strong> conocer, actualizar y rectificar sus datos, pedir prueba de esta autorización, revocarla y solicitar que sus datos se eliminen, conforme a la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013. Para ejercerlos puede editar su perfil o escribir al administrador de la plataforma.</p>
+            <p><strong>Menores de edad:</strong> si quien se registra es menor de 18 años, la autorización la da su padre, madre o acudiente, y el tratamiento respeta el interés superior del menor.</p>
+          </details>
+          <label class="casilla">
+            <input type="checkbox" id="autoriza" required />
+            <span>Leí el aviso de privacidad y autorizo el tratamiento de mis datos personales. Si soy menor de edad, declaro que mi padre, madre o acudiente conoce este aviso y da esta autorización.</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primario btn-bloque">Crear cuenta</button>
+      </form>
+      <p class="centrado" style="margin-top:16px; font-size:0.88rem;">
+        ¿Ya tienes cuenta? <a href="/login.html">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
