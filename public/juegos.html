@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Aprende jugando — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<section class="hero">
+  <div class="contenedor">
+    <h1>🎮 Aprende jugando</h1>
+    <p>Pon a prueba lo que sabes sobre el ambiente de Cajicá con juegos cortos e interactivos, pensados para estudiantes de educación media. Ideales para reforzar los temas de tu Proyecto Ambiental Escolar (PRAE).</p>
+  </div>
+</section>
+
+<main>
+  <div class="contenedor">
+    <div class="grid-documentos" style="margin-bottom:30px;">
+      <div class="tarjeta-doc" style="border-top-color:#1565c0;">
+        <span class="categoria-tag" style="background:#e3f2fd; color:#1565c0;">Trivia</span>
+        <h3>🧠 Quiz ambiental</h3>
+        <p class="descripcion">Responde preguntas de opción múltiple sobre agua, biodiversidad, cambio climático, residuos, normativa y PRAE. Elige una categoría o pon a prueba de todo un poco.</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="/juego-quiz.html">Jugar quiz</a>
+        </div>
+      </div>
+      <div class="tarjeta-doc" style="border-top-color:#f9a825;">
+        <span class="categoria-tag" style="background:#fff8e1; color:#e65100;">Arrastrar y soltar</span>
+        <h3>♻️ Clasifica los residuos</h3>
+        <p class="descripcion">Arrastra cada residuo al contenedor correcto: orgánicos, reciclables, no aprovechables o peligrosos. Contrarreloj, con puntaje final.</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="/juego-clasificacion.html">Jugar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion-titulo"><span>🏆 Mejores puntajes</span></div>
+    <div class="tabla-wrap">
+      <table class="tabla-simple" id="tabla-ranking">
+        <thead><tr><th>#</th><th>Estudiante</th><th>Partidas jugadas</th><th>Promedio</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="vacio" id="ranking-vacio" style="display:none;">Aún no hay partidas registradas. ¡Sé el primero en jugar!</p>
+    <p style="font-size:0.8rem; color:var(--gris-400); margin-top:10px;">El ranking se calcula sobre partidas de usuarios que iniciaron sesión. También puedes jugar sin cuenta, pero tu puntaje no aparecerá aquí.</p>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/juegos.js"></script>
+</body>
+</html>

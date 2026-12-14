@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Mi perfil — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor" style="max-width:600px;">
+    <h2 style="color:var(--verde-900);">👤 Mi perfil</h2>
+
+    <div class="tarjeta-panel" style="margin-bottom:20px;">
+      <h3>Datos de la cuenta</h3>
+      <div id="mensaje-perfil"></div>
+      <form id="form-perfil">
+        <div class="campo">
+          <label for="perfil-nombre">Nombre completo</label>
+          <input type="text" id="perfil-nombre" required minlength="3" />
+        </div>
+        <div class="campo">
+          <label>Correo electrónico</label>
+          <input type="email" id="perfil-correo" disabled />
+          <small>El correo no se puede modificar desde aquí.</small>
+        </div>
+        <div class="campo">
+          <label for="perfil-institucion">Institución educativa</label>
+          <input type="text" id="perfil-institucion" />
+        </div>
+        <div class="campo" id="campo-grado">
+          <label for="perfil-grado">Grado</label>
+          <select id="perfil-grado">
+            <option value="">No aplica</option>
+            <option value="6">6.º</option><option value="7">7.º</option><option value="8">8.º</option>
+            <option value="9">9.º</option><option value="10">10.º</option><option value="11">11.º</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Rol</label>
+          <input type="text" id="perfil-rol" disabled />
+        </div>
+        <button type="submit" class="btn btn-primario btn-bloque">Guardar cambios</button>
+      </form>
+    </div>
+
+    <div class="tarjeta-panel">
+      <h3>Cambiar contraseña</h3>
+      <div id="mensaje-password"></div>
+      <form id="form-password">
+        <div class="campo">
+          <label for="password-actual">Contraseña actual</label>
+          <input type="password" id="password-actual" required />
+        </div>
+        <div class="campo">
+          <label for="password-nueva">Nueva contraseña</label>
+          <input type="password" id="password-nueva" required minlength="8" />
+          <small>Mínimo 8 caracteres.</small>
+        </div>
+        <button type="submit" class="btn btn-secundario btn-bloque">Actualizar contraseña</button>
+      </form>
+    </div>
+
+    <div class="tarjeta-panel" style="margin-top:20px;">
+      <h3>🏆 Mi historial en los juegos</h3>
+      <div class="tabla-wrap">
+        <table class="tabla-simple" id="tabla-mis-partidas">
+          <thead><tr><th>Juego</th><th>Puntaje</th><th>Fecha</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="vacio" id="partidas-vacio" style="display:none;">Aún no has jugado ninguna partida. <a href="/juegos.html">Ir a jugar</a></p>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/perfil.js"></script>
+</body>
+</html>

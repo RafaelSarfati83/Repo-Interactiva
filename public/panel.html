@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel de publicación — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor">
+    <div class="seccion-titulo">
+      <span id="titulo-panel">Proponer un recurso</span>
+    </div>
+    <div id="aviso-curaduria" class="aviso-estado estado-revision" style="margin-bottom:16px;">
+      Los recursos que usted propone pasan por una revisión: un docente curador los aprueba para publicarlos o los
+      devuelve con observaciones para que los corrija.
+    </div>
+
+    <div class="panel-doble">
+      <div class="tarjeta-panel">
+        <h3 id="titulo-form">Datos del recurso</h3>
+        <div id="mensaje"></div>
+        <form id="form-documento">
+          <input type="hidden" id="doc-id" value="" />
+          <div class="campo">
+            <label for="doc-titulo">Título</label>
+            <input type="text" id="doc-titulo" required minlength="5" />
+          </div>
+          <div class="campo">
+            <label for="doc-autor">Autor / fuente</label>
+            <input type="text" id="doc-autor" placeholder="Ej. Secretaría de Ambiente de Cajicá" />
+          </div>
+          <div class="campo">
+            <label for="doc-descripcion">Descripción</label>
+            <textarea id="doc-descripcion" placeholder="Breve resumen del contenido del recurso"></textarea>
+          </div>
+          <div class="campo">
+            <label for="doc-tipo">Tipo de recurso</label>
+            <select id="doc-tipo" required>
+              <option value="guia">Guía</option>
+              <option value="articulo">Artículo</option>
+              <option value="normativa">Normativa</option>
+              <option value="informe">Informe</option>
+              <option value="material_didactico">Material didáctico</option>
+              <option value="dato_indicador">Dato / indicador</option>
+              <option value="video">Video (YouTube o Vimeo)</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="doc-categoria">Categoría temática</label>
+            <select id="doc-categoria" required></select>
+          </div>
+          <div class="campo">
+            <label for="doc-anio">Año del recurso (opcional)</label>
+            <input type="number" id="doc-anio" min="1900" max="2100" placeholder="Ej. 2025" />
+          </div>
+          <div class="campo">
+            <label for="doc-etiquetas">Etiquetas (separadas por comas)</label>
+            <input type="text" id="doc-etiquetas" placeholder="Ej. quebradas, agua, diagnóstico" />
+            <small>Hasta 8 etiquetas; ayudan a que otros encuentren el recurso.</small>
+          </div>
+          <div class="campo" id="campo-archivo">
+            <label for="doc-archivo">Archivo (PDF, Word, PPT, imagen...)</label>
+            <input type="file" id="doc-archivo" />
+            <small>Tamaño máximo: 15 MB. Formatos: pdf, doc(x), ppt(x), xls(x), txt, csv, png, jpg, md.</small>
+          </div>
+          <div class="campo" id="campo-enlace" style="display:none;">
+            <label for="doc-enlace">Enlace del video</label>
+            <input type="url" id="doc-enlace" placeholder="https://www.youtube.com/watch?v=..." />
+            <small>Solo se aceptan enlaces de YouTube o Vimeo.</small>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloque" id="btn-guardar">Enviar a revisión</button>
+          <button type="button" class="btn btn-outline btn-bloque" id="btn-cancelar-edicion" style="display:none; margin-top:8px;">Cancelar edición</button>
+        </form>
+      </div>
+
+      <div class="tarjeta-panel">
+        <h3>Mis recursos</h3>
+        <div class="tabla-wrap">
+          <table class="tabla-simple" id="tabla-mis-documentos">
+            <thead>
+              <tr><th>Título</th><th>Estado</th><th>Consultas</th><th>Acciones</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="vacio" id="mis-docs-vacio" style="display:none;">Aún no ha propuesto ningún recurso.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/panel.js"></script>
+</body>
+</html>

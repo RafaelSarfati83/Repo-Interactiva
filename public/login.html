@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Iniciar sesión — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor" style="max-width:520px;">
+    <h2 class="centrado" style="color:var(--verde-900)">Iniciar sesión</h2>
+    <div class="tarjeta-formulario">
+      <div id="mensaje"></div>
+      <form id="form-login">
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" required autocomplete="email" />
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primario btn-bloque">Ingresar</button>
+      </form>
+      <p class="centrado" style="margin-top:16px; font-size:0.88rem;">
+        ¿No tienes cuenta? <a href="/registro.html">Regístrate aquí</a>
+      </p>
+      <hr style="border:none;border-top:1px solid var(--gris-200); margin:18px 0;" />
+      <p style="font-size:0.78rem; color:var(--gris-400);">
+        Cuentas de demostración:<br />
+        Administrador: admin@repo-interactiva.co / Admin#2026<br />
+        Docente: docente@repo-interactiva.co / Docente#2026<br />
+        Visitante: estudiante@repo-interactiva.co / Visitante#2026
+      </p>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

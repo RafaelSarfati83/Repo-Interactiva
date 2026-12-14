@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Administración — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor">
+    <div class="seccion-titulo">
+      <span>Tablero de indicadores</span>
+      <span style="display:flex; gap:12px; align-items:center;">
+        <span id="fecha-actualizacion" style="font-size:0.78rem; color:var(--gris-400); font-weight:400;"></span>
+        <button type="button" class="btn btn-outline" id="btn-exportar" style="padding:6px 12px; font-size:0.8rem;">⬇ Exportar uso (CSV)</button>
+      </span>
+    </div>
+    <div id="mensaje-export"></div>
+    <div class="grid-indicadores" id="grid-indicadores"></div>
+
+    <div class="panel-doble">
+      <div class="tarjeta-panel">
+        <h3>Consultas de los últimos 14 días</h3>
+        <div id="grafico-tendencia"></div>
+      </div>
+      <div class="tarjeta-panel">
+        <h3>Documentos por tipo de recurso</h3>
+        <div id="grafico-tipos"></div>
+      </div>
+    </div>
+
+    <div class="panel-doble" style="margin-top:16px;">
+      <div class="tarjeta-panel">
+        <h3>Categorías más consultadas</h3>
+        <div id="barras-categorias"></div>
+      </div>
+      <div class="tarjeta-panel">
+        <h3>Recursos más consultados</h3>
+        <div id="barras-documentos"></div>
+      </div>
+    </div>
+
+    <div class="panel-doble" style="margin-top:16px;">
+      <div class="tarjeta-panel">
+        <h3>Estudiantes registrados por grado</h3>
+        <div id="grafico-grados"></div>
+      </div>
+      <div class="tarjeta-panel">
+        <h3>Consultas por grado</h3>
+        <div id="grafico-consultas-grado"></div>
+      </div>
+    </div>
+
+    <div class="panel-doble" style="margin-top:16px;">
+      <div class="tarjeta-panel">
+        <h3>Curaduría de recursos</h3>
+        <div id="resumen-curaduria"></div>
+      </div>
+      <div class="tarjeta-panel">
+        <h3>Aprendizaje interactivo</h3>
+        <div id="resumen-aprendizaje"></div>
+      </div>
+    </div>
+
+    <div class="panel-doble" style="margin-top:16px;">
+      <div class="tarjeta-panel">
+        <h3>Usuarios por rol</h3>
+        <div id="grafico-roles"></div>
+      </div>
+      <div class="tarjeta-panel">
+        <h3>Actividad reciente</h3>
+        <div class="tabla-wrap">
+          <table class="tabla-simple" id="tabla-actividad">
+            <thead><tr><th>Recurso</th><th>Acción</th><th>Usuario</th><th>Fecha</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="vacio" id="actividad-vacio" style="display:none;">Aún no se han registrado consultas.</p>
+      </div>
+    </div>
+
+    <div class="seccion-titulo" style="margin-top:30px;"><span>Gestión de categorías</span></div>
+    <div class="panel-doble">
+      <div class="tarjeta-panel">
+        <h3>Nueva categoría</h3>
+        <div id="mensaje-categoria"></div>
+        <form id="form-categoria">
+          <div class="campo">
+            <label for="cat-nombre">Nombre</label>
+            <input type="text" id="cat-nombre" required minlength="3" />
+          </div>
+          <div class="campo">
+            <label for="cat-descripcion">Descripción</label>
+            <textarea id="cat-descripcion"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloque">Crear categoría</button>
+        </form>
+      </div>
+      <div class="tarjeta-panel">
+        <h3>Categorías existentes</h3>
+        <div class="tabla-wrap">
+          <table class="tabla-simple" id="tabla-categorias">
+            <thead><tr><th>Nombre</th><th>Documentos</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion-titulo" style="margin-top:30px;"><span>Gestión de usuarios</span></div>
+    <div class="tabla-wrap">
+      <table class="tabla-simple" id="tabla-usuarios">
+        <thead>
+          <tr><th>Nombre</th><th>Correo</th><th>Institución</th><th>Grado</th><th>Rol</th><th>Publicaciones</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="mensaje-usuarios" style="margin-top:12px;"></div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

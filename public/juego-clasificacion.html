@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Clasifica los residuos — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/juegos.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor" style="max-width:820px;">
+
+    <div id="pantalla-intro">
+      <h2 style="color:var(--verde-900);">♻️ Clasifica los residuos</h2>
+      <p>Arrastra cada residuo hasta el contenedor correcto antes de que se acabe el tiempo. Si estás en un teléfono, mantén presionado y arrastra con el dedo.</p>
+      <div class="tarjeta-panel">
+        <p><strong>Contenedores:</strong></p>
+        <ul>
+          <li>🟤 <strong>Orgánico:</strong> restos de comida, cáscaras, material vegetal.</li>
+          <li>🔵 <strong>Reciclable:</strong> papel, cartón, vidrio, plástico y metal limpios.</li>
+          <li>⚪ <strong>No aprovechable:</strong> residuos que no se pueden reciclar ni compostar.</li>
+          <li>🔴 <strong>Peligroso:</strong> pilas, medicamentos vencidos, químicos.</li>
+        </ul>
+        <button class="btn btn-primario btn-bloque" id="btn-empezar-clasif">Comenzar (60 segundos)</button>
+      </div>
+    </div>
+
+    <div id="pantalla-juego-clasif" style="display:none;">
+      <div class="clasif-barra">
+        <span id="clasif-tiempo">⏱ 60 s</span>
+        <span id="clasif-puntaje">✅ 0 &nbsp; ❌ 0</span>
+        <span id="clasif-restantes">Quedan 0</span>
+      </div>
+
+      <div class="clasif-tablero">
+        <div class="contenedor-basura organico" data-tipo="organico">
+          <div class="icono-bin">🟤</div>Orgánico
+        </div>
+        <div class="contenedor-basura reciclable" data-tipo="reciclable">
+          <div class="icono-bin">🔵</div>Reciclable
+        </div>
+        <div class="contenedor-basura no-aprovechable" data-tipo="no_aprovechable">
+          <div class="icono-bin">⚪</div>No aprovechable
+        </div>
+        <div class="contenedor-basura peligroso" data-tipo="peligroso">
+          <div class="icono-bin">🔴</div>Peligroso
+        </div>
+      </div>
+
+      <div class="zona-residuos" id="zona-residuos"></div>
+    </div>
+
+    <div id="pantalla-resultado-clasif" style="display:none;">
+      <div class="tarjeta-panel centrado">
+        <div id="clasif-resultado-emoji" style="font-size:3rem;"></div>
+        <h2 id="clasif-resultado-titulo" style="color:var(--verde-900);"></h2>
+        <p id="clasif-resultado-detalle" style="font-size:1.1rem;"></p>
+        <div id="clasif-resultado-guardado" style="font-size:0.85rem; color:var(--gris-400); margin-bottom:16px;"></div>
+        <div class="flex" style="justify-content:center;">
+          <button class="btn btn-primario" id="btn-clasif-otra-vez">Jugar de nuevo</button>
+          <a class="btn btn-outline" href="/juegos.html">← Volver a juegos</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/clasificacion.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Quiz ambiental — Repo Interactiva</title>
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/juegos.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<main>
+  <div class="contenedor" style="max-width:720px;">
+
+    <div id="pantalla-config">
+      <h2 style="color:var(--verde-900);">🧠 Quiz ambiental</h2>
+      <p>Elige una categoría para poner a prueba tus conocimientos, o juega con preguntas de todas las categorías.</p>
+      <div class="tarjeta-panel">
+        <div class="campo">
+          <label for="quiz-categoria">Categoría</label>
+          <select id="quiz-categoria">
+            <option value="">Todas las categorías (mixto)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="quiz-cantidad">Número de preguntas</label>
+          <select id="quiz-cantidad">
+            <option value="5">5 preguntas (rápido)</option>
+            <option value="8" selected>8 preguntas</option>
+            <option value="10">10 preguntas</option>
+          </select>
+        </div>
+        <button class="btn btn-primario btn-bloque" id="btn-empezar">Comenzar quiz</button>
+      </div>
+    </div>
+
+    <div id="pantalla-juego" style="display:none;">
+      <div class="quiz-barra-superior">
+        <span id="quiz-progreso">Pregunta 1 de 8</span>
+        <span id="quiz-puntaje">Puntaje: 0</span>
+      </div>
+      <div class="quiz-pista"><div class="quiz-relleno" id="quiz-relleno"></div></div>
+
+      <div class="tarjeta-panel" style="margin-top:16px;">
+        <span class="categoria-tag" id="quiz-categoria-actual"></span>
+        <h3 id="quiz-pregunta" style="margin-top:10px;"></h3>
+        <div id="quiz-opciones"></div>
+        <div id="quiz-retroalimentacion" style="display:none; margin-top:14px;"></div>
+        <button class="btn btn-primario btn-bloque" id="btn-siguiente" style="display:none; margin-top:14px;">Siguiente pregunta</button>
+      </div>
+    </div>
+
+    <div id="pantalla-resultado" style="display:none;">
+      <div class="tarjeta-panel centrado">
+        <div id="resultado-emoji" style="font-size:3rem;"></div>
+        <h2 id="resultado-titulo" style="color:var(--verde-900);"></h2>
+        <p id="resultado-detalle" style="font-size:1.1rem;"></p>
+        <div id="resultado-guardado" style="font-size:0.85rem; color:var(--gris-400); margin-bottom:16px;"></div>
+        <div class="flex" style="justify-content:center;">
+          <button class="btn btn-primario" id="btn-jugar-otra-vez">Jugar de nuevo</button>
+          <a class="btn btn-outline" href="/juegos.html">← Volver a juegos</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Repo Interactiva — Biblioteca digital ambiental de Cajicá</title>
+<meta name="description" content="Plataforma web de biblioteca digital y repositorio de información ambiental del municipio de Cajicá, Cundinamarca." />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="navbar"></div>
+
+<section class="hero">
+  <div class="contenedor">
+    <h1>🌱 Biblioteca digital ambiental de Cajicá</h1>
+    <p>Consulta, en un solo lugar, guías, normativa, artículos e indicadores sobre el ambiente del municipio, pensados para apoyar los Proyectos Ambientales Escolares (PRAE) y la participación ciudadana.</p>
+    <form class="buscador" id="form-buscar">
+      <input type="text" id="input-buscar" placeholder="Buscar por título, autor o palabra clave (ej. quebradas, residuos, PRAE)..." />
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="categorias-rapidas" id="categorias-rapidas"></div>
+  </div>
+</section>
+
+<main>
+  <div class="contenedor">
+    <div class="seccion-titulo">
+      <span id="titulo-resultados">Catálogo de recursos ambientales</span>
+    </div>
+
+    <div class="barra-filtros">
+      <select id="filtro-tipo">
+        <option value="">Todos los tipos de recurso</option>
+        <option value="guia">Guía</option>
+        <option value="articulo">Artículo</option>
+        <option value="normativa">Normativa</option>
+        <option value="informe">Informe</option>
+        <option value="material_didactico">Material didáctico</option>
+        <option value="dato_indicador">Dato / indicador</option>
+        <option value="video">Video</option>
+        <option value="otro">Otro</option>
+      </select>
+      <select id="filtro-categoria">
+        <option value="">Todas las categorías</option>
+      </select>
+      <select id="filtro-anio">
+        <option value="">Todos los años</option>
+      </select>
+      <select id="filtro-etiqueta">
+        <option value="">Todas las etiquetas</option>
+      </select>
+      <button class="btn btn-outline" id="btn-limpiar-filtros" type="button">Limpiar filtros</button>
+    </div>
+
+    <div id="estado-carga" class="vacio">Cargando catálogo...</div>
+    <div class="grid-documentos" id="grid-documentos"></div>
+    <div class="paginacion" id="paginacion"></div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/catalogo.js"></script>
+</body>
+</html>
