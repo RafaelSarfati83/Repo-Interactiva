@@ -11,7 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const DATA_DIR = path.join(__dirname, "..", "data");
-const UPLOADS_DIR = path.join(__dirname, "..", "uploads");
+const UPLOADS_DIR = process.env.UPLOADS_DIR || path.join(__dirname, "..", "uploads");
 const DB_PATH = process.env.REPO_DB || path.join(DATA_DIR, "repo-interactiva.db");
 
 try {

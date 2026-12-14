@@ -13,7 +13,7 @@ const fs = require("node:fs");
 const { hashPassword } = require("./auth");
 const { asignarEtiquetas } = require("./utils/etiquetas");
 
-const UPLOADS_DIR = path.join(__dirname, "..", "uploads");
+const UPLOADS_DIR = process.env.UPLOADS_DIR || path.join(__dirname, "..", "uploads");
 
 const CATEGORIAS = [
   ["Agua y cuencas hídricas", "Recursos sobre quebradas, humedales y el río Bogotá a su paso por Cajicá."],
