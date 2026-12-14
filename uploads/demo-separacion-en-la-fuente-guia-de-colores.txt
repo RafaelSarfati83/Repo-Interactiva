@@ -1,0 +1,12 @@
+Separación en la fuente: guía de colores
+========================================
+
+Documento de demostración de Repo Interactiva (versión 2.0).
+Este texto fue generado por el script de datos de ejemplo y no corresponde a un documento oficial.
+
+Fuente indicada en el ejemplo: Equipo Repo Interactiva (ejemplo)
+
+Explica qué residuos van en cada bolsa o caneca (blanca, negra y verde) y cómo evitar la contaminación cruzada de los materiales aprovechables.
+
+Para publicar contenido real, inicie sesión como docente o administrador, cargue el archivo
+desde el panel «Mis recursos» y complete sus etiquetas, año y categoría.
