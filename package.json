@@ -1,0 +1,21 @@
+{
+  "name": "repo-interactiva",
+  "version": "2.0.0",
+  "description": "Biblioteca digital y repositorio de información ambiental para educación media en Cajicá, Cundinamarca. Proyecto de grado - Ingeniería de Sistemas, UNAD.",
+  "main": "server/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "seed": "node server/seed.js",
+    "dev": "node --watch server/server.js",
+    "test": "node pruebas/pruebas_funcionales.mjs",
+    "test:carga": "node pruebas/prueba_carga.mjs",
+    "generar:carga": "node pruebas/generar_carga.mjs"
+  },
+  "author": "Rafael Humberto Sarfati",
+  "license": "MIT",
+  "dependencies": {}
+}
