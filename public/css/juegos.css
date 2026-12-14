@@ -1,0 +1,137 @@
+/* public/css/juegos.css — módulo de aprendizaje interactivo */
+
+.quiz-barra-superior {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: var(--gris-700);
+  font-weight: 600;
+  margin-top: 10px;
+}
+.quiz-pista {
+  background: var(--gris-200);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.quiz-relleno {
+  background: var(--verde-500);
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.quiz-opcion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--gris-400);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opcion:hover:not(:disabled) {
+  border-color: var(--verde-500);
+  background: var(--verde-100);
+}
+.quiz-opcion:disabled { cursor: default; }
+.quiz-opcion.correcta { border-color: var(--verde-700); background: var(--verde-100); font-weight: 700; }
+.quiz-opcion.incorrecta { border-color: var(--rojo); background: #fdecea; font-weight: 700; }
+
+.quiz-explicacion {
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  font-size: 0.88rem;
+  background: var(--azul-100);
+  color: #0d47a1;
+}
+
+/* ---------------- Juego de clasificación de residuos ---------------- */
+.clasif-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--gris-700);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+.clasif-tablero {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (min-width: 700px) {
+  .clasif-tablero { grid-template-columns: repeat(4, 1fr); }
+}
+.contenedor-basura {
+  border: 2.5px dashed var(--gris-400);
+  border-radius: var(--radio);
+  padding: 14px 8px;
+  text-align: center;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+.contenedor-basura .icono-bin { font-size: 2rem; margin-bottom: 4px; }
+.contenedor-basura.organico { border-color: #6d4c41; color: #4e342e; }
+.contenedor-basura.reciclable { border-color: #1565c0; color: #0d47a1; }
+.contenedor-basura.no-aprovechable { border-color: #616161; color: #424242; }
+.contenedor-basura.peligroso { border-color: #c62828; color: #b71c1c; }
+.contenedor-basura.arrastrando-encima { transform: scale(1.04); background: var(--gris-100); }
+
+.zona-residuos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  min-height: 70px;
+  padding: 14px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.residuo-item {
+  padding: 10px 16px;
+  background: var(--gris-100);
+  border: 1.5px solid var(--gris-400);
+  border-radius: var(--radio);
+  cursor: grab;
+  font-size: 0.88rem;
+  user-select: none;
+  touch-action: none;
+}
+.residuo-item:active { cursor: grabbing; }
+.residuo-item.arrastrando { opacity: 0.4; }
+
+.flash-correcto, .flash-incorrecto {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  z-index: 100;
+  animation: desvanecer 1.1s ease forwards;
+}
+.flash-correcto { background: var(--verde-700); color: white; }
+.flash-incorrecto { background: var(--rojo); color: white; }
+@keyframes desvanecer {
+  0% { opacity: 0; transform: translate(-50%, -8px); }
+  15% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
